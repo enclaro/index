@@ -88,9 +88,11 @@ def build():
     )
     fields = dict(
         system=css,
-        style=read("src/site.css").replace(
-            "{{andes}}", uri("assets/andes.webp", "image/webp")
-        ),
+        style=read("src/site.css"),
+        cielo=uri("assets/cielo.webp", "image/webp"),
+        solprint=uri("assets/sol.webp", "image/webp"),
+        montanas=uri("assets/montanas.webp", "image/webp"),
+        agua=uri("assets/agua.webp", "image/webp"),
         script=read("src/site.js"),
         cards="".join(cards),
         repos="".join(repos),

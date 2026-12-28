@@ -24,6 +24,10 @@ with sync_playwright() as pw:
     page.goto((root / "index.html").as_uri())
     page.evaluate("document.fonts.ready")
     assert page.locator(".visit").count() == len(projects)
+    assert page.locator(".painting img").evaluate_all(
+        "els=>els.map(i=>i.className)"
+    ) == ["sky", "sun", "mountains", "water"]
+    assert not page.locator(".dawn").is_visible()
     assert page.evaluate("document.documentElement.lang") == "es-AR"
     assert page.evaluate("Array.from(document.images).every(i=>i.naturalWidth>0)")
     assert page.evaluate('document.fonts.check("16px Instrument")')
@@ -80,7 +84,7 @@ with sync_playwright() as pw:
                 'Array.from(document.querySelectorAll("header a,header button,.visit")).every(e=>e.getBoundingClientRect().height>=44)'
             )
             assert page.evaluate(
-                'document.querySelector(".intro p").getBoundingClientRect().bottom < document.querySelector(".boat").getBoundingClientRect().top'
+                'document.querySelector(".intro p").getBoundingClientRect().bottom < document.querySelector(".landscape").getBoundingClientRect().top'
             )
             if os.getenv("SCREENSHOTS") and w in [320, 390, 664, 1370]:
                 page.screenshot(
@@ -116,7 +120,10 @@ with sync_playwright() as pw:
     assert not requests, requests
     page.emulate_media(reduced_motion="no-preference")
     page.click(".dawn")
-    assert page.locator(".sailing").count() == 1
+    assert page.locator(".raised").count() == 1
+    assert page.locator(".dawn").get_attribute("aria-pressed") == "true"
+    page.click(".dawn")
+    assert page.locator(".raised").count() == 0
     assert not errors, errors
     print(
         f"PASS: {len(widths)} widths, Spanish default and English, GitHub links, dialogs, landscape, no external requests"

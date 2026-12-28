@@ -54,9 +54,23 @@ for (const dlg of $$("dialog")) {
       dlg.close();
   };
 }
-$(".dawn").onclick = () => {
-  const landscape = $(".landscape");
-  landscape.classList.remove("sailing");
-  void landscape.offsetWidth;
-  landscape.classList.add("sailing");
-};
+const dawn = $(".dawn");
+function setSun(raised) {
+  $(".landscape").classList.toggle("raised", raised);
+  dawn.setAttribute("aria-pressed", String(raised));
+  const english = root.lang === "en";
+  dawn.setAttribute(
+    "aria-label",
+    raised
+      ? english
+        ? "Lower the sun"
+        : "Bajar el sol"
+      : english
+        ? "Raise the sun"
+        : "Hacer subir el sol",
+  );
+}
+dawn.onclick = () => setSun(dawn.getAttribute("aria-pressed") !== "true");
+window.addEventListener("hashchange", () =>
+  setSun(dawn.getAttribute("aria-pressed") === "true"),
+);

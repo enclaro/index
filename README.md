@@ -14,7 +14,7 @@ python3 build.py
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
-Python 3.10 o superior. Abrí http://127.0.0.1:8080/ o directamente `dist/index.html`. Para las pruebas de navegador: `uv run tests.py` con Chromium instalado. El paisaje ya viene renderizado; para redibujarlo, `uv run src/andes.py` y después `python3 build.py`.
+Python 3.10 o superior. Abrí http://127.0.0.1:8080/ o directamente `dist/index.html`. Para las pruebas de navegador: `uv run tests.py` con Chromium instalado. El paisaje ya viene renderizado. `uv run src/collage.py` recompone el cielo, el sol, las montañas y el agua a partir de `assets/andes.webp`. Para redibujar también la lámina original, ejecutá antes `uv run src/andes.py`. Después, `python3 build.py` incorpora las capas al HTML.
 
 Publicá únicamente `dist/` de una compilación limpia en un host estático con HTTPS. Cada entrada publica una ruta `/<slug>/` con redirección HTML y enlace de respaldo al sitio existente. Si el host permite redirecciones HTTP, preferí una 302 a la dirección `site` del catálogo. Nunca reenvíes parámetros ni identificadores de consulta. Cada sitio sigue administrando sus propios datos y servicios.
 

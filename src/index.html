@@ -26,16 +26,17 @@
 </nav></header>
 <main>
 <section class="hero" aria-labelledby="title">
-<div class="landscape"><div class="painting ec-wash"></div>
-<svg class="birds" viewBox="0 0 1280 400" aria-hidden="true" preserveAspectRatio="none">
-<g stroke="#193a56" stroke-width="1.6" stroke-linecap="round" fill="none">
-<path d="M262 101q8 -1 12 5q4 -7 14 -9"/><path d="M298 82q6 0 9 4q3 -6 10 -6"/><path d="M307 117q5 -1 9 3q4 -5 8 -5"/>
-</g></svg>
-<svg class="boat" viewBox="0 0 55 54" aria-hidden="true"><path d="M3 41h47l-7 6H11Z" fill="#143957"/><path d="M29 2v37H5Q22 22 29 2" fill="#fffef1" stroke="#658297" stroke-width=".8"/><path d="M32 9 47 38H32Z" fill="#faf1d6" stroke="#658297" stroke-width=".8"/><path d="M30 0v42M0 48h52m-35 3h20" stroke="#29577b"/><path fill="#489bd0" d="M30 1v5L18 3Z"/></svg>
-<button class="dawn" aria-label="Animar el paisaje" data-label="Animate the landscape"></button>
-</div>
 <div class="intro"><h1 id="title">Argentina, <em><span lang="es-AR">en claro</span><span lang="en">explained</span></em></h1>
 <p><span lang="es-AR">Sitios independientes para entender la Argentina y participar</span><span lang="en">Independent websites to help you understand Argentina and get involved</span></p></div>
+<div class="landscape">
+<div class="painting" aria-hidden="true">
+<img class="sky" src="{{cielo}}" width="2560" height="708" alt="">
+<img class="sun" src="{{solprint}}" width="2560" height="708" alt="">
+<img class="mountains" src="{{montanas}}" width="2560" height="708" alt="">
+<img class="water" src="{{agua}}" width="2560" height="708" alt="">
+</div>
+<button class="dawn" aria-label="Hacer subir el sol" data-label="Raise the sun" aria-pressed="false"></button>
+</div>
 </section>
 <div class="places" id="proyectos" tabindex="-1">{{cards}}</div>
 </main>

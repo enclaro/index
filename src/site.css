@@ -67,163 +67,129 @@ nav {
   transform: rotate(45deg);
 }
 .hero {
-  width: min(100%, 1720px);
-  position: relative;
-  isolation: isolate;
-  margin: auto;
+  width: min(100%, 1380px);
+  margin: clamp(18px, 2.4vw, 39px) auto 0;
   container-type: inline-size;
+  text-align: center;
+}
+.intro {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.intro h1 {
+  font-size: 7.6cqw;
+  line-height: 1.06;
+  letter-spacing: -0.065em;
+}
+.intro p {
+  margin: 1.08cqw auto 0;
+  color: #354e67;
+  font-size: clamp(17px, 1.6cqw, 23px);
+  line-height: 1.36;
+  max-width: 32em;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
 }
 .landscape {
   position: relative;
-  aspect-ratio: 3.1;
+  aspect-ratio: 1280/354;
+  margin: 0.82cqw auto 0;
+  width: 96%;
+  isolation: isolate;
 }
-.painting {
+.painting,
+.painting img {
   position: absolute;
   inset: 0;
-  background: center/100% 100% no-repeat url("{{andes}}");
-  --ec-sky: 44%;
-  --ec-side: 12%;
-  --ec-shore: 15%;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.painting {
   mask-image:
     linear-gradient(
       90deg,
       transparent,
-      #0004 3%,
-      black var(--ec-side),
-      black calc(100% - var(--ec-side)),
-      #0004 97%,
+      #0003 3%,
+      #000c 8%,
+      #000 13% 87%,
+      #000c 92%,
+      #0003 97%,
       transparent
     ),
-    linear-gradient(
-      transparent,
-      #0001 12%,
-      #0007 27%,
-      black var(--ec-sky),
-      black 84%,
-      #000b 89%,
-      #0002 96%,
-      transparent 100%
-    );
+    linear-gradient(transparent, #000 6% 87%, #000a 93%, transparent 99%);
+  mask-composite: intersect;
 }
-.intro {
-  position: absolute;
-  text-align: center;
-  top: 7%;
-  inset-inline: 0;
-  pointer-events: none;
+.painting img {
+  transition:
+    transform 1.4s var(--ec-ease),
+    filter 1.2s ease;
+  transform-origin: 50% 60%;
 }
-.intro h1 {
-  font-size: 7.35cqw;
-  line-height: 1.08;
-  letter-spacing: -0.065em;
-}
-.intro p {
-  margin: 1.25cqw auto 0;
-  color: #334b66;
-  font-size: clamp(17px, 1.56cqw, 24px);
-  max-width: 32em;
-  line-height: 1.33;
-  text-wrap: balance;
-  letter-spacing: -0.02em;
-}
-.boat,
-.birds,
-.dawn {
-  position: absolute;
-}
-.boat {
-  width: 3.25%;
-  bottom: 9.8%;
-  left: 60.5%;
-  transform-origin: 50% 90%;
-  animation: rock 3.5s ease-in-out 1;
-}
-.birds {
-  inset: 0;
-  left: -5.2%;
-  width: 100%;
-  height: 100%;
-  animation: soar 3.8s var(--ec-ease) 1;
+.painting .sun {
+  animation: daybreak 1.6s var(--ec-ease) backwards;
 }
 .dawn {
-  top: 74%;
+  position: absolute;
+  top: 55%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: max(44px, 6.1%);
+  width: max(44px, 12.5%);
   aspect-ratio: 1;
   border-radius: 100%;
-  transition: box-shadow 0.35s;
+  transition:
+    top 1.4s var(--ec-ease),
+    box-shadow 0.4s ease;
 }
-.dawn:hover,
-.dawn:focus-visible {
-  box-shadow: 0 0 40px 8px #ffc43875;
-  background: #ffda6c22;
+.dawn:hover {
+  box-shadow: 0 0 38px #fbc6434f;
 }
-.sailing .boat {
-  animation: sail 4.5s ease-in-out both;
+.raised .dawn {
+  top: 48%;
 }
-.sailing .birds {
-  animation: fly 4.5s ease-out both;
+.raised .sun {
+  transform: translateY(-7%) scale(0.97);
+  filter: saturate(1.24);
 }
-.sailing .dawn {
-  animation: light 4s ease both;
+.raised .water {
+  transform: translateY(0.35%) scaleX(1.018);
+  filter: brightness(1.05);
 }
-@keyframes rock {
-  50% {
-    transform: translateX(9%) rotate(-5deg);
-  }
+.raised .sky {
+  transform: translateX(0.8%);
 }
-@keyframes soar {
+@keyframes daybreak {
   from {
-    transform: translate(-3%, 3%);
-    opacity: 0;
+    transform: translateY(9%) scale(0.88);
+    opacity: 0.12;
   }
-}
-@keyframes sail {
-  25% {
-    transform: translate(-95%, 4%) rotate(-5deg);
-  }
-  55% {
-    transform: translate(-215%, 10%) rotate(6deg);
-  }
-  85% {
-    transform: translate(-321%, 4%) rotate(-4deg);
-  }
-  100% {
-    transform: translate(-370%, 2%);
-  }
-}
-@keyframes fly {
   to {
-    transform: translate(2%, -12%);
+    transform: none;
+    opacity: 1;
   }
 }
-@keyframes light {
-  50% {
-    background: #fff2a832;
-    box-shadow: 0 0 90px 30px #ffce5388;
-  }
-}
-
 .places {
-  width: min(90%, 990px);
+  width: min(87%, 1060px);
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   align-items: start;
-  margin: clamp(14px, 1.4vw, 34px) auto 0;
+  margin: clamp(24px, 2.6vw, 46px) auto 0;
   gap: clamp(18px, 4vw, 64px);
   outline: none;
 }
 .visit {
   display: flex;
   align-items: center;
-  flex-direction: column;
-  text-align: center;
+  flex-direction: row;
+  gap: 4%;
+  text-align: left;
   padding: 0 0 12px;
   border-radius: 18px;
 }
 .visit h2 {
-  font-size: clamp(34px, 3.3vw, 48px);
+  font-size: clamp(32px, 3vw, 44px);
   line-height: 1.12;
   letter-spacing: -0.055em;
 }
@@ -247,18 +213,18 @@ nav {
   text-wrap: balance;
   max-width: 34ch;
   line-height: 1.4;
-  margin: 10px auto 0;
+  margin: 9px 0 0;
 }
 .visit img {
-  height: clamp(125px, 12vw, 184px);
-  width: 100%;
+  flex: none;
+  width: 32%;
+  height: auto;
   object-fit: contain;
   transition: transform 0.5s var(--ec-ease);
-  margin-bottom: 10px;
+  margin-bottom: 0;
   max-width: 100%;
 }
 .visit .art-empadronate {
-  width: auto;
   mask-image: radial-gradient(
     ellipse closest-side,
     black 78%,
@@ -266,7 +232,6 @@ nav {
   );
 }
 .visit .art-desregulacion {
-  width: auto;
   mask-image:
     linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent),
     linear-gradient(transparent, #000 9%, #000 88%, transparent);
@@ -276,10 +241,10 @@ nav {
   transform: rotate(-2deg) translateY(-4px) scale(1.035);
 }
 article:nth-child(even) .visit:hover img {
-  transform: rotate(1.5deg) translateY(-4px) scale(1.035);
+  transform: rotate(1.5deg) translateY(-4px) scale(1.2);
 }
 footer {
-  margin: clamp(32px, 5vw, 85px) auto 0;
+  margin: clamp(34px, 4.4vw, 62px) auto 0;
   text-align: center;
   padding: 0 16px 32px;
   text-wrap: balance;
@@ -349,40 +314,46 @@ dialog p {
 .repo a + a {
   margin-left: 25px;
 }
-@media (max-width: 1100px) {
-  .landscape {
-    aspect-ratio: 2.6;
-  }
-  .intro {
-    top: 8%;
+.visit .art-desregulacion {
+  transform: scale(1.16);
+}
+
+@media (max-width: 1050px) {
+  .hero {
+    margin-top: 30px;
   }
   .intro h1 {
-    font-size: 8.3cqw;
+    font-size: 8.8cqw;
   }
   .intro p {
-    max-width: 47%;
-    font-size: clamp(17px, 2cqw, 20px);
+    margin-top: 1.7cqw;
+    font-size: clamp(17px, 2.1cqw, 20px);
   }
-  .birds {
-    left: -8%;
+  .landscape {
+    width: 100%;
+    margin-top: 1.8cqw;
   }
   .visit h2 svg {
     width: 16px;
   }
+  .visit h2 {
+    font-size: clamp(28px, 3.5vw, 34px);
+  }
   .places {
-    margin-top: 24px;
+    margin-top: 38px;
+    width: 91%;
+    gap: 4.3vw;
+  }
+  .visit p {
+    font-size: 16px;
+  }
+  .visit img {
+    width: 30%;
   }
 }
-@media (max-width: 810px) {
-  .landscape {
-    aspect-ratio: 2.36;
-  }
-  .intro h1 {
-    font-size: 8.7cqw;
-  }
-  .intro p {
-    max-width: 55%;
-    margin-top: 1.7cqw;
+@media (max-width: 860px) {
+  .hero {
+    margin-top: 24px;
   }
   .ec .ec-brand {
     font-size: 27px;
@@ -392,25 +363,39 @@ dialog p {
     width: 32px;
     height: 32px;
   }
+  .intro h1 {
+    font-size: 9.3cqw;
+  }
+  .intro p {
+    max-width: 28em;
+    font-size: 18px;
+  }
   .places {
-    gap: 22px;
-    width: 92%;
+    margin-top: 28px;
+    width: 91%;
+    gap: 25px;
+  }
+  .visit {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  .visit img {
+    width: 100%;
+    height: 110px;
+  }
+  .visit .art-desregulacion {
+    transform: none;
+  }
+  article:nth-child(even) .visit:hover img {
+    transform: rotate(2deg) scale(1.04);
+  }
+  .visit h2 {
+    font-size: 32px;
   }
   .visit p {
     max-width: 30ch;
-  }
-  .visit h2 {
-    font-size: 33px;
-  }
-  .visit img {
-    height: 115px;
-  }
-  .boat {
-    width: 4%;
-  }
-  .birds {
-    top: 3%;
-    left: -10%;
+    margin: 8px auto 0;
   }
 }
 @media (max-width: 620px) {
@@ -440,34 +425,30 @@ dialog p {
     font-size: 13px;
   }
   .hero {
-    padding-top: clamp(42px, 11vw, 66px);
-  }
-  .landscape {
-    aspect-ratio: 2.04;
-  }
-  .intro {
-    top: 8%;
+    margin-top: 25px;
+    overflow-x: clip;
   }
   .intro h1 {
-    font-size: 10.8cqw;
+    font-size: 11cqw;
   }
   .intro p {
-    max-width: 74%;
-    margin-top: 12px;
-    font-size: clamp(15px, 3.65vw, 17px);
+    max-width: 82%;
+    margin-top: 13px;
+    font-size: clamp(15px, 3.88vw, 18px);
   }
-  .birds {
-    display: none;
-  }
-  .boat {
-    width: 5%;
+  .landscape {
+    margin: 18px -7% 0;
+    width: 114%;
+    aspect-ratio: 3.05;
   }
   .painting {
-    --ec-side: 8%;
+    mask-image:
+      linear-gradient(90deg, transparent 6%, black 17% 83%, transparent 94%),
+      linear-gradient(transparent, black 8% 88%, transparent 99%);
   }
   .places {
     width: min(90%, 470px);
-    margin-top: 24px;
+    margin-top: 34px;
     grid-template-columns: 1fr;
     gap: 22px;
   }
@@ -536,7 +517,7 @@ dialog p {
     gap: 3px;
   }
   .hero {
-    padding-top: 62px;
+    margin-top: 24px;
   }
   .intro p {
     max-width: 82%;
@@ -607,5 +588,5 @@ dialog p {
   margin: 6px 0 9px;
 }
 .visit .art-empadronate {
-  filter: brightness(0.88) contrast(1.14) saturate(1.24);
+  filter: invert(1) brightness(3.15) invert(1) saturate(1.14);
 }
