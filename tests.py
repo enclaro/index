@@ -31,6 +31,21 @@ with sync_playwright() as pw:
     assert page.evaluate("document.documentElement.lang") == "es-AR"
     assert page.evaluate("Array.from(document.images).every(i=>i.naturalWidth>0)")
     assert page.evaluate('document.fonts.check("16px Instrument")')
+    # The original scan has beige paper. Check the actual alpha, not a CSS fade.
+    assert page.locator(".art-empadronate").evaluate("""img => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 200; canvas.height = 160;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 200, 160);
+        const data = ctx.getImageData(0, 0, 200, 160).data;
+        const alpha = (x,y) => data[(y*200+x)*4+3];
+        for (let y=0; y<160; y++) {
+            for (let x=0; x<200; x++) {
+                if (Math.hypot((x-99.5)/92, (y-90.5)/90)>1 && alpha(x,y)) return false;
+            }
+        }
+        return alpha(90,130)>150;
+    }""")
     assert page.locator(".views,#about,#design,[data-mode],.sectionbar").count() == 0
     assert page.locator("footer a,footer button").count() == 0
     assert page.locator(".org").get_attribute("href") == "https://github.com/enclaro"

@@ -56,7 +56,32 @@ header {
   justify-content: space-between;
 }
 nav {
-  gap: clamp(12px, 2vw, 34px);
+  gap: clamp(14px, 1.6vw, 24px);
+}
+.ec-language {
+  gap: 0;
+  font-size: 11.5px;
+  letter-spacing: 0.015em;
+}
+.ec-language::before {
+  height: 10px;
+}
+.ec-language a {
+  position: relative;
+  min-width: 30px;
+}
+.ec-language a::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -14px;
+}
+.ec-language a:last-child::before {
+  inset: 0 -14px 0 0;
+}
+.ec-language a[aria-current="true"],
+.ec-language a:hover {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 .ec-brand svg {
   width: 38px;
@@ -224,18 +249,11 @@ nav {
   margin-bottom: 0;
   max-width: 100%;
 }
-.visit .art-empadronate {
-  mask-image: radial-gradient(
-    ellipse closest-side,
-    black 78%,
-    transparent 100%
-  );
-}
+.visit .art-empadronate,
 .visit .art-desregulacion {
-  mask-image:
-    linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent),
-    linear-gradient(transparent, #000 9%, #000 88%, transparent);
-  mask-composite: intersect;
+  /* Transparent illustrations use the page itself as paper. */
+  mask-image: none;
+  mix-blend-mode: normal;
 }
 .visit:hover img {
   transform: rotate(-2deg) translateY(-4px) scale(1.035);
@@ -418,11 +436,10 @@ dialog p {
     gap: 7px;
   }
   nav {
-    gap: 8px;
+    gap: 14px;
   }
   .ec-language {
-    gap: 0;
-    font-size: 13px;
+    font-size: 11px;
   }
   .hero {
     margin-top: 25px;
@@ -513,9 +530,6 @@ dialog p {
   .ec-button svg {
     width: 16px;
   }
-  nav {
-    gap: 3px;
-  }
   .hero {
     margin-top: 24px;
   }
@@ -532,9 +546,6 @@ dialog p {
   .visit .art-empadronate,
   .visit .art-desregulacion {
     width: 34%;
-  }
-  .ec-language {
-    font-size: 12px;
   }
   dialog {
     padding: 35px 21px 18px;
@@ -586,7 +597,4 @@ dialog p {
   padding-top: 14px;
   border-top: 1px solid var(--ec-line);
   margin: 6px 0 9px;
-}
-.visit .art-empadronate {
-  filter: invert(1) brightness(3.15) invert(1) saturate(1.14);
 }
