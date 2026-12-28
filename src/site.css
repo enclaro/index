@@ -17,9 +17,6 @@ button {
 a {
   text-decoration: none;
 }
-body:has(dialog[open]) {
-  overflow: hidden;
-}
 html[lang="es-AR"] span[lang="en"],
 html[lang="en"] span[lang="es-AR"] {
   display: none;
@@ -57,31 +54,6 @@ header {
 }
 nav {
   gap: clamp(14px, 1.6vw, 24px);
-}
-.ec-language {
-  gap: 0;
-  font-size: 11.5px;
-  letter-spacing: 0.015em;
-}
-.ec-language::before {
-  height: 10px;
-}
-.ec-language a {
-  position: relative;
-  min-width: 30px;
-}
-.ec-language a::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 -14px;
-}
-.ec-language a:last-child::before {
-  inset: 0 -14px 0 0;
-}
-.ec-language a[aria-current="true"],
-.ec-language a:hover {
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
 }
 .ec-brand svg {
   width: 38px;
@@ -278,60 +250,6 @@ footer {
     linear-gradient(#8dc6e8 33%, #fff 33% 66%, #8dc6e8 66%);
   border-radius: 2px;
 }
-dialog {
-  color: var(--ec-ink);
-  background: var(--ec-paper);
-  border: 0;
-  padding: 40px 36px 22px;
-  width: min(490px, 94vw);
-  max-height: 88dvh;
-  border-radius: 28px;
-  box-shadow: 0 20px 80px #142b4426;
-  overscroll-behavior: contain;
-}
-dialog::backdrop {
-  background: #0a1d3480;
-  backdrop-filter: blur(5px);
-}
-dialog h2 {
-  margin-right: 20px;
-  font-size: 40px;
-}
-dialog p {
-  font-size: 16px;
-  margin: 16px 0 22px;
-  color: #384c65;
-}
-.close {
-  position: absolute;
-  right: 16px;
-  top: 16px;
-  border-radius: 100%;
-  width: 44px;
-  display: grid;
-  place-items: center;
-}
-.close:hover {
-  background: var(--ec-mist);
-}
-.repo {
-  border-top: 1px solid var(--ec-line);
-  padding: 18px 0 9px;
-}
-.repo h3 {
-  font: 620 22px/1.25 var(--ec-sans);
-  letter-spacing: -0.03em;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.repo small {
-  font: 500 14px var(--ec-sans);
-  color: var(--ec-muted);
-}
-.repo a + a {
-  margin-left: 25px;
-}
 .visit .art-desregulacion {
   transform: scale(1.16);
 }
@@ -437,9 +355,6 @@ dialog p {
   }
   nav {
     gap: 14px;
-  }
-  .ec-language {
-    font-size: 11px;
   }
   .hero {
     margin-top: 25px;
@@ -547,18 +462,6 @@ dialog p {
   .visit .art-desregulacion {
     width: 34%;
   }
-  dialog {
-    padding: 35px 21px 18px;
-  }
-  dialog h2 {
-    font-size: 32px;
-  }
-  .repo a + a {
-    margin-left: 12px;
-  }
-  .repo .ec-link {
-    font-size: 14px;
-  }
 }
 @media (max-width: 365px) {
   .ec nav .ec-button {
@@ -591,10 +494,4 @@ dialog p {
   .dawn {
     display: none;
   }
-}
-.org {
-  width: 100%;
-  padding-top: 14px;
-  border-top: 1px solid var(--ec-line);
-  margin: 6px 0 9px;
 }

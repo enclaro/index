@@ -28,7 +28,6 @@ def build():
     projects = json.loads(read("projects.json"))
     slugs = set()
     cards = []
-    repos = []
 
     for p in projects:
         slug = p["slug"]
@@ -68,9 +67,6 @@ def build():
           <img class="ec-cutout art-{slug}" src="{image}" alt="">
           <div><h2>{name} {icon("arrow", 19)}</h2>
           <p><span lang="es-AR">{description}</span><span lang="en">{desc_en}</span></p></div></a></article>''')
-        repos.append(f'''<section class="repo"><h3>{name}<small>{license}</small></h3>
-          <a class="ec-link" href="{repo}" aria-label="GitHub de {name}" data-label="{name} on GitHub">{icon("github")} GitHub {icon("arrow", 14)}</a>
-          <a class="ec-link" href="{contribution}"><span lang="es-AR">Cómo colaborar</span><span lang="en">Contribute</span> {icon("arrow", 14)}</a></section>''')
         path = OUT / slug
         path.mkdir(exist_ok=True)
         (path / "index.html").write_text(
@@ -86,6 +82,8 @@ def build():
         )
         + '<circle r="20" fill="#f6bc32"/>'
     )
+    # Reuse the sun from the masthead in the browser tab.
+    favicon = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">{rays}</svg>'
     fields = dict(
         system=css,
         style=read("src/site.css"),
@@ -95,16 +93,16 @@ def build():
         agua=uri("assets/agua.webp", "image/webp"),
         script=read("src/site.js"),
         cards="".join(cards),
-        repos="".join(repos),
+        favicon="data:image/svg+xml;base64," + base64.b64encode(favicon.encode()).decode(),
         rays=rays,
         sol=icon("sol", 38),
         github=icon("github", 19),
-        close=icon("close", 22),
     )
     page = re.sub(r"{{(\w+)}}", lambda m: fields[m[1]], read("src/index.html"))
     (OUT / "index.html").write_text(page, encoding="utf-8")
     for f in ("projects.json", "LICENSE", "NOTICE.md"):
         shutil.copyfile(ROOT / f, OUT / f)
+    (OUT / "favicon.svg").write_text(favicon, encoding="utf-8")
     print(f"{len(projects)} projects · {len(page.encode()):,} bytes · {OUT}/index.html")
 
 

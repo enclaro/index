@@ -20,11 +20,11 @@ Publicá únicamente `dist/` de una compilación limpia en un host estático con
 
 ## Sumar un proyecto
 
-Agregá un objeto en `projects.json` y una ilustración WebP en `assets/`. El compilador genera el enlace ilustrado, la lista de repositorios, la ruta y la copia pública del catálogo. Ver [Cómo colaborar](CONTRIBUTING.md).
+Agregá un objeto en `projects.json` y una ilustración WebP en `assets/`. El compilador genera el enlace ilustrado, la ruta y la copia pública del catálogo. Ver [Cómo colaborar](CONTRIBUTING.md).
 
 ## Idiomas y diseño
 
-El índice se abre en español argentino. Elegí **EN** o agregá `#en` a la dirección para leer la versión en inglés. Cada guía mantiene su propio idioma. Los títulos y las bajadas no llevan punto final.
+El índice se abre en español argentino. Usá el interruptor **ES/EN** o agregá `#en` a la dirección para leer la versión en inglés. El índice envía `?lang=en` a las guías cuando se elige inglés. «Código abierto» lleva directamente a [la organización](https://github.com/enclaro). Los títulos y las bajadas no llevan punto final.
 
 El código fuente de los componentes y la muestra están en [enclaro/design](https://github.com/enclaro/design). La hoja en `vendor/` incorpora la tipografía y se puede usar sin conexión. `vendor/design.json` identifica la versión exacta. Para incorporar cambios desde una copia revisada y sin cambios locales de ese repositorio:
 

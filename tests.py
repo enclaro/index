@@ -69,7 +69,7 @@ with sync_playwright() as pw:
     for w in widths:
         page.set_viewport_size(dict(width=w, height=780))
         for code, lang in [("en", "en"), ("es", "es-AR")]:
-            page.click(f"[data-lang={code}]")
+            page.get_by_role("switch").click()
             page.wait_for_selector(f"html[lang={lang}]")
             assert page.locator("html").get_attribute("lang") == lang
             assert page.locator("h1").inner_text().strip() == (
@@ -106,32 +106,28 @@ with sync_playwright() as pw:
                     path=f"{os.environ['SCREENSHOTS']}/hub-{w}-{code}.png",
                     full_page=True,
                 )
-            page.click("[data-open=source]")
-            assert page.locator("#source-title").inner_text().strip() == (
+            assert page.get_by_role("switch").get_attribute("aria-checked") == (
+                "true" if code == "en" else "false"
+            )
+            assert page.locator("nav .org").inner_text().strip() == (
                 "Código abierto" if code == "es" else "Open source"
             )
+            assert (
+                page.locator("nav .org").get_attribute("href")
+                == "https://github.com/enclaro"
+            )
             for i, p in enumerate(projects):
-                assert page.locator(".visit").nth(i).get_attribute("href") == p["site"]
+                assert page.locator(".visit").nth(i).get_attribute("href") == p[
+                    "site"
+                ] + ("?lang=en" if code == "en" else "")
                 assert (
                     page.locator(".visit p").nth(i).inner_text()
                     == p["description" if code == "es" else "description_en"]
                 )
-                assert (
-                    page.locator(".repo")
-                    .nth(i)
-                    .locator("a")
-                    .first.get_attribute("href")
-                    == p["repository"]
-                )
-                assert (
-                    page.locator(".repo").nth(i).locator("a").last.get_attribute("href")
-                    == p["contributing"]
-                )
-            assert page.evaluate(
-                'document.querySelector("dialog").scrollWidth<=document.querySelector("dialog").clientWidth'
-            )
-            page.keyboard.press("Escape")
-            assert page.locator("dialog[open]").count() == 0
+    page.get_by_role("switch").press("Space")
+    page.wait_for_selector("html[lang=en]")
+    page.get_by_role("switch").press("Enter")
+    page.wait_for_selector("html[lang=es-AR]")
     assert not requests, requests
     page.emulate_media(reduced_motion="no-preference")
     page.click(".dawn")
@@ -141,7 +137,7 @@ with sync_playwright() as pw:
     assert page.locator(".raised").count() == 0
     assert not errors, errors
     print(
-        f"PASS: {len(widths)} widths, Spanish default and English, GitHub links, dialogs, landscape, no external requests"
+        f"PASS: {len(widths)} widths, Spanish default and English, direct GitHub link, keyboard switch, landscape, no external requests"
     )
     for p in projects:
         url = p["site"]

@@ -7,8 +7,13 @@ const labels = $$("[data-label]").map((el) => [
   el.dataset.label,
 ]);
 const spanishDescription = $("meta[name=description]").content;
+const toggle = $(".ec-language");
+const destinations = $$(".visit").map((a) => [a, a.href]);
 function language() {
-  const english = location.hash === "#en";
+  const url = new URL(location.href);
+  const english =
+    url.hash === "#en" ||
+    (url.hash !== "#es" && url.searchParams.get("lang") === "en");
   root.lang = english ? "en" : "es-AR";
   document.title = english
     ? "En Claro · Argentina, explained"
@@ -18,15 +23,20 @@ function language() {
     : spanishDescription;
   for (const [el, es, en] of labels)
     el.setAttribute("aria-label", english ? en : es);
-  for (const link of $$("[data-lang]"))
-    link.setAttribute(
-      "aria-current",
-      String(link.dataset.lang === (english ? "en" : "es")),
-    );
+  for (const [link, original] of destinations) {
+    const target = new URL(original);
+    if (english) target.searchParams.set("lang", "en");
+    link.href = target.href;
+    link.hreflang = root.lang;
+  }
+  toggle.setAttribute("aria-checked", String(english));
   $(".ec-brand").href = english ? "#en" : "#es";
+  setSun(dawn.getAttribute("aria-pressed") === "true");
 }
+toggle.onclick = () => {
+  location.hash = root.lang === "en" ? "es" : "en";
+};
 window.addEventListener("hashchange", language);
-language();
 $(".skip").onclick = (e) => {
   e.preventDefault();
   $("#proyectos").focus();
@@ -35,25 +45,6 @@ $(".ec-brand").onclick = (e) => {
   e.preventDefault();
   window.scrollTo(0, 0);
 };
-for (const b of $$("[data-open]"))
-  b.onclick = () => {
-    $("dialog[open]")?.close();
-    document.getElementById(b.dataset.open).showModal();
-  };
-for (const dlg of $$("dialog")) {
-  dlg.querySelector(".close").onclick = () => dlg.close();
-  dlg.onclick = (e) => {
-    if (e.target !== dlg) return;
-    const b = dlg.getBoundingClientRect();
-    if (
-      e.clientX < b.left ||
-      e.clientX > b.right ||
-      e.clientY < b.top ||
-      e.clientY > b.bottom
-    )
-      dlg.close();
-  };
-}
 const dawn = $(".dawn");
 function setSun(raised) {
   $(".landscape").classList.toggle("raised", raised);
@@ -71,6 +62,4 @@ function setSun(raised) {
   );
 }
 dawn.onclick = () => setSun(dawn.getAttribute("aria-pressed") !== "true");
-window.addEventListener("hashchange", () =>
-  setSun(dawn.getAttribute("aria-pressed") === "true"),
-);
+language();
