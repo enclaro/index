@@ -2,14 +2,14 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>En Claro · Guías cívicas para la Argentina</title>
-<meta name="description" content="Guías independientes y de código abierto para votar desde el exterior y entender la desregulación en la Argentina.">
+<title>En Claro · Argentina, en claro</title>
+<meta name="description" content="Sitios independientes para entender la Argentina y participar">
 <meta name="theme-color" content="#fbfaf6">
 <style>{{system}}
 {{style}}</style>
 </head>
 <body class="ec" id="inicio">
-<a class="skip" href="#proyectos">Ir a los proyectos</a>
+<a class="skip" href="#proyectos"><span lang="es-AR">Ir a los sitios</span><span lang="en">Skip to websites</span></a>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
 <symbol id="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.8-.25.8-.56v-2.17c-3.24.71-3.93-1.37-3.93-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.05-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.98.1-.75.4-1.27.74-1.56-2.59-.3-5.3-1.29-5.3-5.74 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19A11.21 11.21 0 0 1 12 6.29c.99 0 1.98.13 2.91.39 2.21-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.79.11 3.08.75.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
@@ -17,29 +17,33 @@
 <symbol id="sol" viewBox="-50 -50 100 100">{{rays}}</symbol>
 </svg>
 <header class="wrap"><a class="ec-brand" href="#inicio">{{sol}}En Claro</a>
-<nav aria-label="Principal"><button aria-label="Acerca de" data-open="about">Acerca de</button><button class="ec-button" data-open="source">{{github}}Código abierto</button></nav></header>
+<nav aria-label="Principal" data-label="Main">
+<div class="ec-language" role="group" aria-label="Idioma" data-label="Language">
+<a href="#es" hreflang="es-AR" data-lang="es" aria-label="Español" aria-current="true">ES</a>
+<a href="#en" hreflang="en" data-lang="en" aria-label="English" aria-current="false">EN</a>
+</div>
+<button class="ec-button" data-open="source">{{github}}<span lang="es-AR">Código abierto</span><span lang="en">Open source</span></button>
+</nav></header>
 <main>
 <section class="hero" aria-labelledby="title">
-<div class="landscape">
+<div class="landscape"><div class="painting ec-wash"></div>
 <svg class="birds" viewBox="0 0 1280 400" aria-hidden="true" preserveAspectRatio="none">
 <g stroke="#193a56" stroke-width="1.6" stroke-linecap="round" fill="none">
 <path d="M262 101q8 -1 12 5q4 -7 14 -9"/><path d="M298 82q6 0 9 4q3 -6 10 -6"/><path d="M307 117q5 -1 9 3q4 -5 8 -5"/>
 </g></svg>
 <svg class="boat" viewBox="0 0 55 54" aria-hidden="true"><path d="M3 41h47l-7 6H11Z" fill="#143957"/><path d="M29 2v37H5Q22 22 29 2" fill="#fffef1" stroke="#658297" stroke-width=".8"/><path d="M32 9 47 38H32Z" fill="#faf1d6" stroke="#658297" stroke-width=".8"/><path d="M30 0v42M0 48h52m-35 3h20" stroke="#29577b"/><path fill="#489bd0" d="M30 1v5L18 3Z"/></svg>
-<button class="dawn" aria-label="Animar el paisaje" title="Animar el paisaje"></button>
+<button class="dawn" aria-label="Animar el paisaje" data-label="Animate the landscape"></button>
 </div>
-<div class="intro"><h1 id="title">Argentina, <em>en claro.</em></h1><p>Guías independientes para entender las normas y participar.</p></div>
+<div class="intro"><h1 id="title">Argentina, <em><span lang="es-AR">en claro</span><span lang="en">explained</span></em></h1>
+<p><span lang="es-AR">Sitios independientes para entender la Argentina y participar</span><span lang="en">Independent websites to help you understand Argentina and get involved</span></p></div>
 </section>
-<section class="wrap projects" id="proyectos" aria-labelledby="project-title">
-<div class="sectionbar"><h2 id="project-title">Proyectos</h2>
-<div class="views" role="group" aria-label="Vista de proyectos">
-<button data-mode="grid" aria-label="Tarjetas" title="Tarjetas" aria-pressed="true"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg></button>
-<button data-mode="list" aria-label="Lista" title="Lista" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M6 4h12M6 10h12M6 16h12M2 4h.3M2 10h.3M2 16h.3"/></svg></button></div></div>
-<div id="catalog" class="grid">{{cards}}</div></section>
+<div class="places" id="proyectos" tabindex="-1">{{cards}}</div>
 </main>
-<footer class="wrap ec-note"><span><i class="flag" aria-hidden="true"></i>Una iniciativa independiente de <a href="https://github.com/GianlucaMinoprio">G. Minoprio</a>. No es un sitio oficial.</span><button data-open="design">Sistema de diseño</button></footer>
-<dialog id="about" aria-labelledby="about-title">{{close}}<h2 id="about-title">Acerca de En Claro</h2><p>¿Puedo votar si vivo en otro país? ¿Qué cambió para quienes alquilan? Cada guía empieza con una pregunta así.</p><p>En Claro reúne proyectos de Gianluca Minoprio que explican las normas argentinas con ejemplos y te acercan a las fuentes oficiales.</p><p>Es una iniciativa independiente. No representa al Gobierno argentino, no recibe trámites ni brinda asesoramiento legal.</p><button class="ec-button" data-open="source">{{github}}Cómo colaborar</button></dialog>
-<dialog id="source" aria-labelledby="source-title">{{close}}<h2 id="source-title">Código abierto</h2><p>Podés leer el código, informar un error o proponer una mejora en GitHub. No publiques datos personales en los reportes.</p>{{repos}}<button class="ec-link" data-open="design">Ver sistema de diseño →</button></dialog>
-<dialog id="design" aria-labelledby="design-title">{{close}}<h2 id="design-title">Sistema de diseño</h2><p>Una pregunta por vez. Escribimos de vos, mostramos de dónde sale cada dato y distinguimos una guía de un trámite oficial.</p><h3>Navegación entre guías</h3>{{network}}<h3>Paleta</h3><div class="swatches">{{swatches}}</div><h3>Tipografía</h3><p class="ec-title">Títulos en Times</p><p>Instrument Sans para instrucciones y acciones.</p><h3>Acciones</h3><div class="samples"><a class="ec-button" data-accent="blue" href="https://empadronate.com/">Empadronate {{arrow}}</a><a class="ec-button" data-accent="gold" href="https://desregulacion.com/">Desregulación {{arrow}}</a></div><p class="ec-note">El color cambia según la guía. El foco de teclado, el tamaño de los botones y los enlaces al código se mantienen.</p><a class="ec-link" href="{{cssfile}}" download="enclaro.css">Descargar CSS con tipografía ↓</a></dialog>
+<footer class="ec-note"><i class="flag" aria-hidden="true"></i><span lang="es-AR">Iniciativa independiente · Sitio no oficial</span><span lang="en">Independent initiative · Not an official government website</span></footer>
+<dialog id="source" aria-labelledby="source-title"><button class="close" aria-label="Cerrar" data-label="Close">{{close}}</button>
+<h2 id="source-title"><span lang="es-AR">Código abierto</span><span lang="en">Open source</span></h2>
+<p><span lang="es-AR">Podés leer el código, informar un error o proponer una mejora en GitHub. No compartas datos personales.</span><span lang="en">Read the code, report an issue or suggest a change on GitHub. Please keep personal information out of public reports.</span></p>
+{{repos}}
+<a class="ec-link org" href="https://github.com/enclaro">{{github}}<span lang="es-AR">Ver todo en GitHub</span><span lang="en">View all on GitHub</span> <svg width="15" height="15" aria-hidden="true"><use href="#arrow"/></svg></a></dialog>
 <script>{{script}}</script>
 </body></html>

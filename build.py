@@ -1,6 +1,6 @@
 """Generate an offline index, stable project paths and downloadable assets; no JS build tools."""
 
-import base64, html, json, re, shutil
+import argparse, base64, html, json, re, shutil, subprocess, sys
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -29,7 +29,7 @@ def build():
     slugs = set()
     cards = []
     repos = []
-    links = []
+
     for p in projects:
         slug = p["slug"]
         art = p["art"]
@@ -61,29 +61,24 @@ def build():
             )
         ]
         image = uri("assets/" + art, "image/webp")
-        cards.append(
-            f'<article id="{slug}" class="tile"><div class="copy"><h3>{name}</h3><p>{description}</p><a class="ec-link" href="{site}" aria-label="Abrir guía: {task}">Abrir guía {icon("arrow", 15)}</a></div><img class="art-{slug}" src="{image}" alt=""></article>'
-        )
-        repos.append(
-            f'<section class="repo"><h3>{name} <small>Licencia {license}</small></h3><a class="ec-link" href="{repo}" aria-label="GitHub de {name}">{icon("github")} GitHub {icon("arrow", 14)}</a><a class="ec-link" href="{contribution}" aria-label="Cómo colaborar en {name}">Cómo colaborar {icon("arrow", 14)}</a></section>'
-        )
-        links.append(f'<a href="{site}">{name} ↗</a>')
+        desc_en, task_en = esc(p["description_en"]), esc(p["task_en"])
+        if any(t.endswith(".") for t in (name, description, desc_en, task, task_en)):
+            raise ValueError("No periods on titles or subtitles")
+        cards.append(f'''<article id="{slug}"><a class="visit" href="{site}" hreflang="es-AR">
+          <img class="ec-cutout art-{slug}" src="{image}" alt="">
+          <div><h2>{name} {icon("arrow", 19)}</h2>
+          <p><span lang="es-AR">{description}</span><span lang="en">{desc_en}</span></p></div></a></article>''')
+        repos.append(f'''<section class="repo"><h3>{name}<small>{license}</small></h3>
+          <a class="ec-link" href="{repo}" aria-label="GitHub de {name}" data-label="{name} on GitHub">{icon("github")} GitHub {icon("arrow", 14)}</a>
+          <a class="ec-link" href="{contribution}"><span lang="es-AR">Cómo colaborar</span><span lang="en">Contribute</span> {icon("arrow", 14)}</a></section>''')
         path = OUT / slug
         path.mkdir(exist_ok=True)
         (path / "index.html").write_text(
             f'<!doctype html><html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{name}</title><link rel="canonical" href="{site}"><meta http-equiv="refresh" content="0;url={site}"><p><a href="{site}">{task} · {name}</a></p></html>'
         )
-    font = uri("assets/instrument-sans-latin.woff2", "font/woff2")
-    css = (
-        read("design/enclaro.css").replace(
-            "../assets/instrument-sans-latin.woff2", font
-        )
-        + "\n/*\n"
-        + read("assets/OFL.txt")
-        + "\n*/"
-    )
-    (OUT / "enclaro.css").write_text(css)
-    system_uri = uri("dist/enclaro.css", "text/css")
+    css = read("vendor/enclaro.css")
+    if "En Claro " + json.loads(read("vendor/design.json"))["version"] not in css:
+        raise ValueError("Design metadata mismatch")
     rays = (
         "".join(
             f'<path fill="#efa915" d="M-3 -19 0 -{48 if i % 2 == 0 else 37} 3 -19Z" transform="rotate({i * 11.25})"/>'
@@ -91,24 +86,7 @@ def build():
         )
         + '<circle r="20" fill="#f6bc32"/>'
     )
-    swatches = "".join(
-        f'<span><i style="background:var(--ec-{token})"></i>{name}</span>'
-        for token, name in [
-            ("ink", "Tinta"),
-            ("blue", "Azul"),
-            ("gold", "Sol"),
-            ("mist", "Bruma"),
-            ("paper", "Papel"),
-        ]
-    )
-    network = (
-        '<details class="ec ec-network"><summary>Una guía de En Claro</summary><a href="#inicio">Todos los proyectos</a>'
-        + "".join(links)
-        + "</details>"
-    )
-    (OUT / "network.html").write_text(network)
     fields = dict(
-        network=network,
         system=css,
         style=read("src/site.css").replace(
             "{{andes}}", uri("assets/andes.webp", "image/webp")
@@ -116,15 +94,10 @@ def build():
         script=read("src/site.js"),
         cards="".join(cards),
         repos="".join(repos),
-        cssfile=system_uri,
-        swatches=swatches,
         rays=rays,
         sol=icon("sol", 38),
         github=icon("github", 19),
-        arrow=icon("arrow", 14),
-        close='<button class="close" aria-label="Cerrar">'
-        + icon("close", 22)
-        + "</button>",
+        close=icon("close", 22),
     )
     page = re.sub(r"{{(\w+)}}", lambda m: fields[m[1]], read("src/index.html"))
     (OUT / "index.html").write_text(page, encoding="utf-8")
@@ -134,4 +107,32 @@ def build():
 
 
 if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument(
+        "--design",
+        type=Path,
+        help="Import a reviewed, clean checkout of the design repo",
+    )
+    args = cli.parse_args()
+    if args.design:
+
+        def git(*cmd):
+            return subprocess.check_output(
+                ["git", "-C", str(args.design), *cmd], text=True
+            ).strip()
+
+        if git("status", "--porcelain"):
+            raise SystemExit("Please commit design changes first")
+        version = (args.design / "VERSION").read_text().strip()
+        meta = dict(version=version, commit=git("rev-parse", "HEAD"))
+        subprocess.run(
+            [
+                sys.executable,
+                str(args.design / "build.py"),
+                "--out",
+                str(ROOT / "vendor/enclaro.css"),
+            ],
+            check=True,
+        )
+        (ROOT / "vendor/design.json").write_text(json.dumps(meta, indent=2) + "\n")
     build()

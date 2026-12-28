@@ -1,10 +1,10 @@
 # En Claro
 
-Guías cívicas independientes para la Argentina. No es un sitio oficial. El índice se puede usar sin conexión; cada guía abre su sitio original. No hay buscador remoto, rastreo ni dependencias de red en el índice.
+Sitios independientes para entender la Argentina y participar. No es un sitio oficial. El índice se puede usar sin conexión; cada guía abre su sitio original. No hay buscador remoto, rastreo ni dependencias de red en el índice.
 
 | Guía | Sitio | Código |
 | --- | --- | --- |
-| Votar desde el exterior | [Empadronate](https://empadronate.com/) | [GitHub · MIT](https://github.com/GianlucaMinoprio/empadronate) |
+| Votar desde el exterior | [Empadronate](https://empadronate.com/) | [GitHub · MIT](https://github.com/enclaro/empadronate) |
 | Entender qué normas cambiaron | [Desregulación](https://desregulacion.com/) | [GitHub · MIT](https://github.com/GianlucaMinoprio/Disregulation) |
 
 ## Probar y publicar
@@ -16,15 +16,22 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 Python 3.10 o superior. Abrí http://127.0.0.1:8080/ o directamente `dist/index.html`. Para las pruebas de navegador: `uv run tests.py` con Chromium instalado. El paisaje ya viene renderizado; para redibujarlo, `uv run src/andes.py` y después `python3 build.py`.
 
-Publicá únicamente `dist/` de una compilación limpia en un host estático con HTTPS. El dominio `enclaro.ar` es una propuesta, no un requisito ni una dirección confirmada. Cada entrada publica una ruta `/<slug>/` con redirección HTML y enlace de respaldo al sitio existente. Si el host permite redirecciones HTTP, preferí una 302 a la dirección `site` del catálogo. Nunca reenvíes parámetros ni identificadores de consulta. Cada sitio sigue administrando sus propios datos y servicios.
+Publicá únicamente `dist/` de una compilación limpia en un host estático con HTTPS. Cada entrada publica una ruta `/<slug>/` con redirección HTML y enlace de respaldo al sitio existente. Si el host permite redirecciones HTTP, preferí una 302 a la dirección `site` del catálogo. Nunca reenvíes parámetros ni identificadores de consulta. Cada sitio sigue administrando sus propios datos y servicios.
 
 ## Sumar un proyecto
 
-Agregá un objeto en `projects.json` y una ilustración WebP en `assets/`. El compilador genera la tarjeta, la lista de repositorios, el menú, la ruta y la copia pública del catálogo. Ver [Cómo colaborar](CONTRIBUTING.md).
+Agregá un objeto en `projects.json` y una ilustración WebP en `assets/`. El compilador genera el enlace ilustrado, la lista de repositorios, la ruta y la copia pública del catálogo. Ver [Cómo colaborar](CONTRIBUTING.md).
 
-## Adoptar el sistema
+## Idiomas y diseño
 
-`design/enclaro.css` es la fuente. `dist/enclaro.css` es un archivo portátil que incluye Instrument Sans y su licencia. Copialo a cada proyecto desde una versión revisada, sin depender del dominio del índice. Importá la hoja una sola vez y aplicá `.ec` en un contenedor acotado, no a la página entera de un sitio existente. El selector nativo de guías está en `dist/network.html`; se inserta en el encabezado o pie de la guía. Antes de incluirlo en un sitio externo, configurá su enlace al índice como indica [la guía de diseño](design/README.md).
+El índice se abre en español argentino. Elegí **EN** o agregá `#en` a la dirección para leer la versión en inglés. Cada guía mantiene su propio idioma. Los títulos y las bajadas no llevan punto final.
+
+El código fuente de los componentes y la muestra están en [enclaro/design](https://github.com/enclaro/design). La hoja en `vendor/` incorpora la tipografía y se puede usar sin conexión. `vendor/design.json` identifica la versión exacta. Para incorporar cambios desde una copia revisada y sin cambios locales de ese repositorio:
+
+```sh
+python3 build.py --design ../enclaro-design
+uv run tests.py
+```
 
 ## Proyecto abierto
 

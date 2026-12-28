@@ -23,28 +23,80 @@ with sync_playwright() as pw:
     )
     page.goto((root / "index.html").as_uri())
     page.evaluate("document.fonts.ready")
-    assert page.locator(".tile").count() == len(projects)
+    assert page.locator(".visit").count() == len(projects)
+    assert page.evaluate("document.documentElement.lang") == "es-AR"
     assert page.evaluate("Array.from(document.images).every(i=>i.naturalWidth>0)")
     assert page.evaluate('document.fonts.check("16px Instrument")')
-    for w in (320, 375, 390, 480, 620, 660, 770, 831, 970, 1080, 1370, 1720):
+    assert page.locator(".views,#about,#design,[data-mode],.sectionbar").count() == 0
+    assert page.locator("footer a,footer button").count() == 0
+    assert page.locator(".org").get_attribute("href") == "https://github.com/enclaro"
+    widths = [
+        320,
+        360,
+        375,
+        390,
+        435,
+        480,
+        620,
+        621,
+        664,
+        770,
+        831,
+        970,
+        1080,
+        1370,
+        1720,
+    ]
+    for w in widths:
         page.set_viewport_size(dict(width=w, height=780))
-        for mode in ("list", "grid"):
-            page.click("[data-mode=" + mode + "]")
-            assert page.locator("#catalog").get_attribute("class") == mode
-            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
-            assert page.evaluate(
-                'Array.from(document.querySelectorAll(".tile h3")).every(e=>e.scrollWidth<=e.clientWidth+1)'
-            ), w
-        if w in (320, 390, 770, 1370):
-            if os.getenv("SCREENSHOTS"):
-                page.screenshot(
-                    path=f"{os.environ['SCREENSHOTS']}/final{w}.png", full_page=True
+        for code, lang in [("en", "en"), ("es", "es-AR")]:
+            page.click(f"[data-lang={code}]")
+            page.wait_for_selector(f"html[lang={lang}]")
+            assert page.locator("html").get_attribute("lang") == lang
+            assert page.locator("h1").inner_text().strip() == (
+                "Argentina, en claro" if code == "es" else "Argentina, explained"
+            )
+            assert (
+                page.locator("footer")
+                .inner_text()
+                .strip()
+                .startswith(
+                    "Iniciativa independiente"
+                    if code == "es"
+                    else "Independent initiative"
                 )
-            page.click("[data-open=about]")
-            page.click("#about [data-open=source]")
-            assert page.locator("#source").is_visible()
+            )
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
+                w,
+                lang,
+            )
+            assert page.evaluate(
+                'Array.from(document.querySelectorAll("h1,h2,main p")).every(e=>!e.innerText.trim().endsWith("."))'
+            )
+            assert page.evaluate(
+                'getComputedStyle(document.querySelector(".painting")).maskImage.includes("gradient")'
+            )
+            assert page.evaluate(
+                'Array.from(document.querySelectorAll("header a,header button,.visit")).every(e=>e.getBoundingClientRect().height>=44)'
+            )
+            assert page.evaluate(
+                'document.querySelector(".intro p").getBoundingClientRect().bottom < document.querySelector(".boat").getBoundingClientRect().top'
+            )
+            if os.getenv("SCREENSHOTS") and w in [320, 390, 664, 1370]:
+                page.screenshot(
+                    path=f"{os.environ['SCREENSHOTS']}/hub-{w}-{code}.png",
+                    full_page=True,
+                )
+            page.click("[data-open=source]")
+            assert page.locator("#source-title").inner_text().strip() == (
+                "Código abierto" if code == "es" else "Open source"
+            )
             for i, p in enumerate(projects):
-                assert page.locator(".tile a").nth(i).get_attribute("href") == p["site"]
+                assert page.locator(".visit").nth(i).get_attribute("href") == p["site"]
+                assert (
+                    page.locator(".visit p").nth(i).inner_text()
+                    == p["description" if code == "es" else "description_en"]
+                )
                 assert (
                     page.locator(".repo")
                     .nth(i)
@@ -52,32 +104,31 @@ with sync_playwright() as pw:
                     .first.get_attribute("href")
                     == p["repository"]
                 )
-            page.click("#source [data-open=design]")
-            page.click(".ec-network summary")
-            assert page.locator(".ec-network a").count() == len(projects) + 1
+                assert (
+                    page.locator(".repo").nth(i).locator("a").last.get_attribute("href")
+                    == p["contributing"]
+                )
             assert page.evaluate(
-                'document.querySelector("#design").scrollWidth <= document.querySelector("#design").clientWidth'
-            )
-            with page.expect_download() as download:
-                page.click("[download]")
-            assert (
-                download.value.path().read_bytes()
-                == (root / "enclaro.css").read_bytes()
+                'document.querySelector("dialog").scrollWidth<=document.querySelector("dialog").clientWidth'
             )
             page.keyboard.press("Escape")
-            assert not page.locator("dialog[open]").count()
+            assert page.locator("dialog[open]").count() == 0
     assert not requests, requests
     page.emulate_media(reduced_motion="no-preference")
     page.click(".dawn")
     assert page.locator(".sailing").count() == 1
     assert not errors, errors
     print(
-        "PASS: 12 widths, both views, dialogs, network menu, font, CSS download, landscape, no external requests"
+        f"PASS: {len(widths)} widths, Spanish default and English, GitHub links, dialogs, landscape, no external requests"
     )
     for p in projects:
         url = p["site"]
-        page.route(url, lambda route: route.abort())
-        with page.expect_request(url):
-            page.goto((root / p["slug"] / "index.html").as_uri(), wait_until="commit")
+        redirect = browser.new_page()
+        redirect.route(url, lambda route: route.abort())
+        with redirect.expect_request(url, timeout=4000):
+            redirect.goto(
+                (root / p["slug"] / "index.html").as_uri(), wait_until="commit"
+            )
+        redirect.close()
         print("PASS: /" + p["slug"] + "/ → " + url)
     browser.close()

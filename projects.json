@@ -3,22 +3,26 @@
     "slug": "empadronate",
     "name": "Empadronate",
     "task": "Votar desde el exterior",
-    "description": "Encontrá tu consulado y seguí los pasos para votar desde el exterior.",
+    "description": "Encontrá tu consulado y seguí los pasos para votar desde el exterior",
     "site": "https://empadronate.com/",
-    "repository": "https://github.com/GianlucaMinoprio/empadronate",
-    "contributing": "https://github.com/GianlucaMinoprio/empadronate/blob/main/CONTRIBUTING.md",
+    "repository": "https://github.com/enclaro/empadronate",
+    "contributing": "https://github.com/enclaro/empadronate/blob/main/CONTRIBUTING.md",
     "license": "MIT",
-    "art": "globe.webp"
+    "art": "globe.webp",
+    "description_en": "Find your consulate and learn how to vote from abroad",
+    "task_en": "Vote from abroad"
   },
   {
     "slug": "desregulacion",
     "name": "Desregulación",
     "task": "Entender qué normas cambiaron",
-    "description": "Explorá qué normas cambiaron y cómo te afectan en la vida cotidiana.",
+    "description": "Descubrí qué normas cambiaron y cómo te afectan en la vida cotidiana",
     "site": "https://desregulacion.com/",
     "repository": "https://github.com/GianlucaMinoprio/Disregulation",
     "contributing": "https://github.com/GianlucaMinoprio/Disregulation/blob/main/CONTRIBUTING.md",
     "license": "MIT",
-    "art": "books.webp"
+    "art": "books.webp",
+    "description_en": "See which rules have changed and what that means for your daily life",
+    "task_en": "Understand regulatory changes"
   }
 ]
