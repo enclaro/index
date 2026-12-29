@@ -140,13 +140,17 @@ with sync_playwright() as pw:
         f"PASS: {len(widths)} widths, Spanish default and English, direct GitHub link, keyboard switch, landscape, no external requests"
     )
     for p in projects:
-        url = p["site"]
-        redirect = browser.new_page()
-        redirect.route(url, lambda route: route.abort())
-        with redirect.expect_request(url, timeout=4000):
-            redirect.goto(
-                (root / p["slug"] / "index.html").as_uri(), wait_until="commit"
-            )
-        redirect.close()
-        print("PASS: /" + p["slug"] + "/ → " + url)
+        for suffix, expected in [("", ""), ("?lang=en&draft=private", "?lang=en"), ("#en", "?lang=en"), ("?lang=en#es", "")]:
+            url = p["site"] + expected
+            redirect = browser.new_page()
+            redirect.route("https://**", lambda route: route.abort())
+            with redirect.expect_request(lambda req: req.url.startswith("https://"), timeout=4000) as request:
+                redirect.goto(
+                    (root / p["slug"] / "index.html").as_uri() + suffix, wait_until="commit"
+                )
+            assert request.value.url == url, (suffix, request.value.url, url)
+            redirect.close()
+        assert p["repository"].startswith("https://github.com/enclaro/")
+        assert p["contributing"].startswith(p["repository"] + "/")
+        print("PASS: /" + p["slug"] + "/ → " + p["site"] + " (ES/EN)")
     browser.close()

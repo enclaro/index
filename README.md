@@ -5,7 +5,7 @@ Sitios independientes para entender la Argentina y participar. No es un sitio of
 | Guía | Sitio | Código |
 | --- | --- | --- |
 | Votar desde el exterior | [Empadronate](https://empadronate.com/) | [GitHub · MIT](https://github.com/enclaro/empadronate) |
-| Entender qué normas cambiaron | [Desregulación](https://desregulacion.com/) | [GitHub · MIT](https://github.com/GianlucaMinoprio/Disregulation) |
+| Entender qué normas cambiaron | [Desregulación](https://desregulacion.com/) | [GitHub · MIT](https://github.com/enclaro/Disregulation) |
 
 ## Probar y publicar
 
