@@ -21,6 +21,19 @@ with sync_playwright() as pw:
         "request",
         lambda req: requests.append(req.url) if req.url.startswith("http") else None,
     )
+    crawler = browser.new_page(java_script_enabled=False)
+    for suffix, title, lang in [("", "Argentina, en claro", "es-AR"), ("en", "Argentina, transparent", "en")]:
+        crawler.goto((root / suffix / "index.html").as_uri())
+        url = "https://estadoenclaro.com/" + suffix
+        assert crawler.locator("html").get_attribute("lang") == lang
+        assert crawler.locator("h1").inner_text().strip() == title
+        assert crawler.title() == "En Claro · " + title
+        assert crawler.locator('link[rel=canonical]').get_attribute('href') == url
+        for key, value in [('og:title', crawler.title()), ('og:url', url), ('og:image', 'https://estadoenclaro.com/en-claro.jpg'), ('twitter:card', 'summary_large_image')]:
+            assert crawler.locator(f'meta[property="{key}"],meta[name="{key}"]').get_attribute('content') == value
+        for project in projects:
+            assert crawler.locator('#' + project['slug'] + ' .visit').get_attribute('href') == project['site'] + ('?lang=en' if suffix else '')
+    crawler.close()
     page.goto((root / "index.html").as_uri())
     page.evaluate("document.fonts.ready")
     assert page.locator(".visit").count() == len(projects)
@@ -73,7 +86,7 @@ with sync_playwright() as pw:
             page.wait_for_selector(f"html[lang={lang}]")
             assert page.locator("html").get_attribute("lang") == lang
             assert page.locator("h1").inner_text().strip() == (
-                "Argentina, en claro" if code == "es" else "Argentina, explained"
+                "Argentina, en claro" if code == "es" else "Argentina, transparent"
             )
             assert (
                 page.locator("footer")

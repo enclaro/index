@@ -32,7 +32,7 @@ def build():
     for p in projects:
         slug = p["slug"]
         art = p["art"]
-        if slug in slugs or not re.fullmatch("[a-z0-9-]+", slug):
+        if slug == "en" or slug in slugs or not re.fullmatch("[a-z0-9-]+", slug):
             raise ValueError(slug)
         slugs.add(slug)
         if not re.fullmatch("[a-z0-9-]+[.]webp", art):
@@ -63,7 +63,7 @@ def build():
         desc_en, task_en = esc(p["description_en"]), esc(p["task_en"])
         if any(t.endswith(".") for t in (name, description, desc_en, task, task_en)):
             raise ValueError("No periods on titles or subtitles")
-        cards.append(f'''<article id="{slug}"><a class="visit" href="{site}" hreflang="es-AR">
+        cards.append(f'''<article id="{slug}"><a class="visit" href="{site}{{{{query}}}}" hreflang="{{{{lang}}}}">
           <img class="ec-cutout art-{slug}" src="{image}" alt="">
           <div><h2>{name} {icon("arrow", 19)}</h2>
           <p><span lang="es-AR">{description}</span><span lang="en">{desc_en}</span></p></div></a></article>''')
@@ -97,18 +97,37 @@ location.replace(target.href);
         montanas=uri("assets/montanas.webp", "image/webp"),
         agua=uri("assets/agua.webp", "image/webp"),
         script=read("src/site.js"),
-        cards="".join(cards),
         favicon="data:image/svg+xml;base64," + base64.b64encode(favicon.encode()).decode(),
         rays=rays,
         sol=icon("sol", 38),
         github=icon("github", 19),
     )
-    page = re.sub(r"{{(\w+)}}", lambda m: fields[m[1]], read("src/index.html"))
-    (OUT / "index.html").write_text(page, encoding="utf-8")
+    template = read("src/index.html")
+    editions = [
+        ("", "es-AR", "es_AR", "En Claro · Argentina, en claro",
+         "Herramientas independientes y de código abierto para entender la Argentina y participar.",
+         "En Claro sobre un sol dorado que sale entre los Andes y se refleja en el agua."),
+        ("en", "en", "en_US", "En Claro · Argentina, transparent",
+         "Independent, open-source tools to understand Argentina and participate in public life.",
+         "En Claro above a golden sunrise over the Andes reflected in the water."),
+    ]
+    share = {lang: dict(lang=lang, locale=locale, title=title, description=description,
+                        alt=alt, url="https://estadoenclaro.com/" + suffix)
+             for suffix, lang, locale, title, description, alt in editions}
+    fields["share"] = json.dumps(share, ensure_ascii=False)
+    for lang, meta in share.items():
+        suffix = "en" if lang == "en" else ""
+        fields.update(meta)
+        fields["cards"] = "".join(cards).replace("{{query}}", "?lang=en" if suffix else "").replace("{{lang}}", lang)
+        page = re.sub(r"{{(\w+)}}", lambda m: fields[m[1]], template)
+        path = OUT / suffix
+        path.mkdir(exist_ok=True)
+        (path / "index.html").write_text(page, encoding="utf-8")
+        print(f"{len(projects)} projects · {len(page.encode()):,} bytes · {path}/index.html")
+    shutil.copyfile(ROOT / "assets/en-claro.jpg", OUT / "en-claro.jpg")
     for f in ("projects.json", "LICENSE", "NOTICE.md"):
         shutil.copyfile(ROOT / f, OUT / f)
     (OUT / "favicon.svg").write_text(favicon, encoding="utf-8")
-    print(f"{len(projects)} projects · {len(page.encode()):,} bytes · {OUT}/index.html")
 
 
 if __name__ == "__main__":
