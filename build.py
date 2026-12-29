@@ -70,7 +70,12 @@ def build():
         path = OUT / slug
         path.mkdir(exist_ok=True)
         (path / "index.html").write_text(
-            f'<!doctype html><html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{name}</title><link rel="canonical" href="{site}"><meta http-equiv="refresh" content="0;url={site}"><p><a href="{site}">{task} · {name}</a></p></html>'
+            f'''<!doctype html><html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{name}</title><link rel="canonical" href="{site}"><noscript><meta http-equiv="refresh" content="0;url={site}"></noscript><script>
+const target = new URL(document.querySelector("link[rel=canonical]").href);
+const english = location.hash === "#en" || (location.hash !== "#es" && new URLSearchParams(location.search).get("lang") === "en");
+if (english) target.searchParams.set("lang", "en");
+location.replace(target.href);
+</script><p><a href="{site}">{task} · {name}</a></p></html>'''
         )
     css = read("vendor/enclaro.css")
     if "En Claro " + json.loads(read("vendor/design.json"))["version"] not in css:
