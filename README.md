@@ -1,6 +1,8 @@
 # En Claro
 
-Sitios independientes para entender la Argentina y participar. No es un sitio oficial. El índice se puede usar sin conexión; cada guía abre su sitio original. No hay buscador remoto, rastreo ni dependencias de red en el índice.
+Sitios independientes para entender la Argentina y participar. No es un sitio oficial. El índice se puede usar sin conexión; cada guía abre su sitio original.
+
+Solo en `estadoenclaro.com` se cuentan cargas y clics en las guías y en Código abierto. Se guardan totales diarios separados por país aproximado, tipo de dispositivo, canal de origen y acción. No usamos cookies ni identificadores para estas métricas. Cloudflare procesa la conexión; los contadores no guardan IP, URL, texto ni historiales individuales. Se omite el envío con GPC o Do Not Track, en vistas previas y sin conexión local. La primera inserción de cada día descarta los totales de más de 90 días.
 
 | Guía | Sitio | Código |
 | --- | --- | --- |
