@@ -97,6 +97,7 @@ location.replace(target.href);
         montanas=uri("assets/montanas.webp", "image/webp"),
         agua=uri("assets/agua.webp", "image/webp"),
         script=read("src/site.js"),
+        counts=read("src/counts.js"),
         favicon="data:image/svg+xml;base64," + base64.b64encode(favicon.encode()).decode(),
         rays=rays,
         sol=icon("sol", 38),
