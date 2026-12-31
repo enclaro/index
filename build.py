@@ -126,6 +126,7 @@ location.replace(target.href);
         (path / "index.html").write_text(page, encoding="utf-8")
         print(f"{len(projects)} projects · {len(page.encode()):,} bytes · {path}/index.html")
     shutil.copyfile(ROOT / "assets/en-claro.jpg", OUT / "en-claro.jpg")
+    shutil.copyfile(ROOT / "assets/en-claro.mp4", OUT / "en-claro.mp4")
     for f in ("projects.json", "LICENSE", "NOTICE.md"):
         shutil.copyfile(ROOT / f, OUT / f)
     (OUT / "favicon.svg").write_text(favicon, encoding="utf-8")
@@ -138,6 +139,7 @@ if __name__ == "__main__":
         type=Path,
         help="Import a reviewed, clean checkout of the design repo",
     )
+    cli.add_argument("--web", action="store_true", help="Serve artwork separately for rich preview HTML limits")
     args = cli.parse_args()
     if args.design:
 
@@ -161,3 +163,15 @@ if __name__ == "__main__":
         )
         (ROOT / "vendor/design.json").write_text(json.dumps(meta, indent=2) + "\n")
     build()
+    if args.web:
+        for suffix in ("", "en"):
+            target = OUT / suffix / "index.html"
+            page = target.read_text(encoding="utf-8")
+            for source in (ROOT / "assets").glob("*.webp"):
+                encoded = uri("assets/" + source.name, "image/webp")
+                if encoded not in page:
+                    continue
+                shutil.copyfile(source, OUT / source.name)
+                page = page.replace(encoded, "/" + source.name)
+            assert len(page.encode()) < 1_000_000
+            target.write_text(page, encoding="utf-8")
