@@ -38,3 +38,9 @@ uv run tests.py
 ## Proyecto abierto
 
 Código original: [MIT](LICENSE). Tipografía: [SIL OFL](assets/OFL.txt). Créditos, ilustraciones y límites de las licencias: [NOTICE.md](NOTICE.md). No se publican datos personales en este repositorio. Para problemas de seguridad no uses un issue público con datos sensibles; avisá en privado al responsable del sitio afectado.
+
+## Vista previa animada
+
+Para publicar, generá `dist/` con `python3 build.py --web`. El modo web sirve las ilustraciones por separado y deja la página por debajo de 1 MB. El comando sin `--web` conserva la versión sin conexión.
+
+Para volver a generar el video de seis segundos, ejecutá `uv run scripts/share_motion.py` con Chromium y FFmpeg instalados. Los clientes que no leen `og:video` pueden usar la imagen JPEG de `og:image`.
